@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="analytics-card">
+    <h2>Dataset Inspection, Cleaning Log &amp; Statistical Summary</h2>
+    <p><strong>Data Provenance:</strong> NASA Prediction Of Worldwide Energy Resources (POWER) Agroclimatology Daily Dataset (2023–2025), Public Domain.</p>
+
+    {% if results %}
+    <h3>1. Data Cleaning &amp; Integrity Summary</h3>
+    <table class="data-table">
+        <tr>
+            <th>Raw Rows Loaded</th>
+            <th>Missing Cells (-999)</th>
+            <th>Rows Dropped (Missing)</th>
+            <th>Duplicates Removed</th>
+            <th>Physical Bounds Excluded</th>
+            <th>Final Clean Rows</th>
+        </tr>
+        <tr>
+            <td>{{ results.cleaning_summary.raw_rows }}</td>
+            <td>{{ results.cleaning_summary.missing_cells_detected }}</td>
+            <td>{{ results.cleaning_summary.rows_dropped_missing }}</td>
+            <td>{{ results.cleaning_summary.duplicates_removed }}</td>
+            <td>{{ results.cleaning_summary.rows_excluded_physical_bounds }}</td>
+            <td><strong>{{ results.cleaning_summary.final_clean_rows }}</strong></td>
+        </tr>
+    </table>
+
+    <h3 style="margin-top:20px;">2. Descriptive Statistics (Sample Convention: ddof = 1)</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Variable</th>
+                <th>Count</th>
+                <th>Mean</th>
+                <th>Median</th>
+                <th>Sample SD</th>
+                <th>Sample Variance</th>
+                <th>IQR</th>
+                <th>Skewness</th>
+                <th>IQR Outliers</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Reference ET₀ (mm/day)</strong></td>
+                <td>{{ results.et0_stats.count }}</td>
+                <td>{{ results.et0_stats.mean }}</td>
+                <td>{{ results.et0_stats.median }}</td>
+                <td>{{ results.et0_stats.std_sample }}</td>
+                <td>{{ results.et0_stats.var_sample }}</td>
+                <td>{{ results.et0_stats.iqr }}</td>
+                <td>{{ results.et0_stats.skewness }}</td>
+                <td>{{ results.et0_stats.outliers_iqr }}</td>
+            </tr>
+            <tr>
+                <td><strong>Mean Temp Tmean (°C)</strong></td>
+                <td>{{ results.temp_stats.count }}</td>
+                <td>{{ results.temp_stats.mean }}</td>
+                <td>{{ results.temp_stats.median }}</td>
+                <td>{{ results.temp_stats.std_sample }}</td>
+                <td>{{ results.temp_stats.var_sample }}</td>
+                <td>{{ results.temp_stats.iqr }}</td>
+                <td>{{ results.temp_stats.skewness }}</td>
+                <td>{{ results.temp_stats.outliers_iqr }}</td>
+            </tr>
+            <tr>
+                <td><strong>Solar Radiation Rs (MJ/m²/day)</strong></td>
+                <td>{{ results.rad_stats.count }}</td>
+                <td>{{ results.rad_stats.mean }}</td>
+                <td>{{ results.rad_stats.median }}</td>
+                <td>{{ results.rad_stats.std_sample }}</td>
+                <td>{{ results.rad_stats.var_sample }}</td>
+                <td>{{ results.rad_stats.iqr }}</td>
+                <td>{{ results.rad_stats.skewness }}</td>
+                <td>{{ results.rad_stats.outliers_iqr }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 style="margin-top:20px;">3. Cleaned Dataset Preview (First 15 Rows)</h3>
+    <div style="overflow-x:auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Agroclimatic Zone</th>
+                    <th>Season</th>
+                    <th>Tmax (°C)</th>
+                    <th>Tmin (°C)</th>
+                    <th>RH (%)</th>
+                    <th>Solar Rad (MJ/m²/d)</th>
+                    <th>Wind (m/s)</th>
+                    <th>Derived ET₀ (mm/day)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results.preview_rows %}
+                <tr>
+                    <td>{{ row.DATE }}</td>
+                    <td>{{ row.ZONE }}</td>
+                    <td>{{ row.SEASON }}</td>
+                    <td>{{ row.T2M_MAX }}</td>
+                    <td>{{ row.T2M_MIN }}</td>
+                    <td>{{ row.RH2M }}</td>
+                    <td>{{ row.ALLSKY_SFC_SW_DWN }}</td>
+                    <td>{{ row.WS2M }}</td>
+                    <td><strong>{{ row.ET0_MM_DAY }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

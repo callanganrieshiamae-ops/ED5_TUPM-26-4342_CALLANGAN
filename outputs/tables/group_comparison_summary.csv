@@ -1,0 +1,3 @@
+group,count,mean,median,std_sample,var_sample,iqr,skewness,outliers_iqr
+Highland (Benguet),1096,3.656,3.683,0.969,0.939,1.251,-0.288,12
+Lowland (Nueva Ecija),1096,3.656,3.653,0.967,0.936,1.304,-0.199,6

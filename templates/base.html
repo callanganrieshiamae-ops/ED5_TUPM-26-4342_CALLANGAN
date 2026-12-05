@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGR-01 | Engineering Data Analytics Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Smooth Auth & Card Entrance Animation (Section IV Requirement) */
+        @keyframes slideFadeIn {
+            0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        form, .auth-card, .analytics-card {
+            animation: slideFadeIn 0.55s ease-out both;
+        }
+        input:focus, select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(43, 123, 186, 0.25);
+            transition: box-shadow 0.25s ease;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin: 16px 0;
+        }
+        .analytics-card {
+            background: #ffffff;
+            border: 1px solid #dce3ea;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            margin-bottom: 18px;
+        }
+        .kpi-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1d4ed8;
+            margin: 6px 0;
+        }
+        .btn-run {
+            background-color: #1d4ed8;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+        .btn-run:hover {
+            background-color: #1e40af;
+            transform: translateY(-1px);
+        }
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        table.data-table th, table.data-table td {
+            border: 1px solid #d1d5db;
+            padding: 8px 10px;
+            text-align: left;
+        }
+        table.data-table th {
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo">
+        <h1>AGR-01: Evapotranspiration Engineering Analytics</h1>
+    </header>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('about') }}">Methodology</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}">Research Dashboard</a>
+            <a href="{{ url_for('dataset') }}">Dataset &amp; Stats</a>
+            <a href="{{ url_for('students') }}">Students</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+    <main>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <p style="background:#fef3c7; border-left:4px solid #d97706; padding:10px; color:#92400e; font-weight:bold;">{{ msg }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% if current_user.is_authenticated %}
+            <p>Welcome, {{ current_user.display_name or current_user.email }} (Role: <strong>{{ current_user.role }}</strong>)</p>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer style="text-align:center; padding: 12px;">© 2026 TUP Manila | Engineering Data Analytics (AGR-01)</footer>
+</body>
+</html>

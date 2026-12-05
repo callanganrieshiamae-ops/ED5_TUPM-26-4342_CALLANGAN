@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="analytics-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+            <span style="background:#dbeafe; color:#1e40af; padding:4px 10px; border-radius:4px; font-weight:bold;">Topic ID: AGR-01</span>
+            <h2 style="margin:8px 0 4px 0;">{{ results.project_title if results else "Evapotranspiration Rates Analysis" }}</h2>
+            <p style="margin:0; color:#4b5563;">Source: NASA POWER Agroclimatology Daily Observations (2023–2025) | Model: FAO-56 Penman-Monteith</p>
+        </div>
+        <form method="POST" action="{{ url_for('dashboard') }}" style="margin:0;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn-run">Run Analysis / Refresh Results</button>
+        </form>
+    </div>
+    {% if elapsed_ms %}
+        <p style="font-size:0.85rem; color:#6b7280; margin-top:8px;">Pipeline execution / load time: <strong>{{ elapsed_ms }} ms</strong></p>
+    {% endif %}
+</div>
+
+{% if results %}
+<!-- KPI Summary Cards -->
+<div class="kpi-grid">
+    <div class="analytics-card">
+        <div>Cleaned Observations</div>
+        <div class="kpi-value">{{ results.cleaning_summary.final_clean_rows }} days</div>
+        <small>Raw: {{ results.cleaning_summary.raw_rows }} | Dropped: {{ results.cleaning_summary.rows_dropped_missing }}</small>
+    </div>
+    <div class="analytics-card">
+        <div>Mean Daily ET₀</div>
+        <div class="kpi-value">{{ results.et0_stats.mean }} mm/day</div>
+        <small>Median: {{ results.et0_stats.median }} | Sample SD: {{ results.et0_stats.std_sample }}</small>
+    </div>
+    <div class="analytics-card">
+        <div>Solar Radiation Correlation</div>
+        <div class="kpi-value">r = {{ results.correlations.et0_vs_solar_radiation_r }}</div>
+        <small>Strongest physical driver of ET₀</small>
+    </div>
+    <div class="analytics-card">
+        <div>IQR &amp; Outliers Flagged</div>
+        <div class="kpi-value">{{ results.et0_stats.outliers_iqr }} days</div>
+        <small>IQR: {{ results.et0_stats.iqr }} mm/day | Skew: {{ results.et0_stats.skewness }}</small>
+    </div>
+</div>
+
+<!-- Group Comparison Table -->
+<div class="analytics-card">
+    <h3>Agroclimatic Zone Comparison (Lowland vs. Highland)</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Agroclimatic Zone</th>
+                <th>Count (n)</th>
+                <th>Mean ET₀ (mm/day)</th>
+                <th>Median</th>
+                <th>Sample SD</th>
+                <th>Sample Variance</th>
+                <th>IQR</th>
+                <th>Skewness</th>
+                <th>IQR Outliers</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results.group_comparison %}
+            <tr>
+                <td><strong>{{ row.group }}</strong></td>
+                <td>{{ row.count }}</td>
+                <td>{{ row.mean }}</td>
+                <td>{{ row.median }}</td>
+                <td>{{ row.std_sample }}</td>
+                <td>{{ row.var_sample }}</td>
+                <td>{{ row.iqr }}</td>
+                <td>{{ row.skewness }}</td>
+                <td>{{ row.outliers_iqr }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- 3 Static Visualizations -->
+<div class="analytics-card">
+    <h3>Static Engineering Visualizations</h3>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:18px;">
+        <div>
+            <h4>1. Distribution of Daily ET₀ (Histogram)</h4>
+            <img src="{{ url_for('protected_static_chart', filename='chart1_et0_histogram.png') }}" alt="ET0 Histogram" style="width:100%; border:1px solid #e5e7eb; border-radius:6px;">
+            <p><small>Shows the overall distribution of daily FAO-56 ET₀ across all 2,192 observations with mean (3.66 mm/day) and median (3.67 mm/day) markers.</small></p>
+        </div>
+        <div>
+            <h4>2. Lowland vs. Highland Comparison (Boxplot)</h4>
+            <img src="{{ url_for('protected_static_chart', filename='chart2_zone_boxplot.png') }}" alt="Zone Boxplot" style="width:100%; border:1px solid #e5e7eb; border-radius:6px;">
+            <p><small>Contrasts median evapotranspiration demand and spread between the warm lowland rice belt (Nueva Ecija) and cooler highland vegetable belt (Benguet).</small></p>
+        </div>
+        <div>
+            <h4>3. Solar Irradiance vs. ET₀ (Scatter Plot)</h4>
+            <img src="{{ url_for('protected_static_chart', filename='chart3_radiation_scatter.png') }}" alt="Radiation Scatter" style="width:100%; border:1px solid #e5e7eb; border-radius:6px;">
+            <p><small>Demonstrates the strong positive linear relationship (r = 0.9664) between incoming surface shortwave solar radiation and daily evapotranspiration.</small></p>
+        </div>
+    </div>
+</div>
+
+<!-- 2 Playable Animations -->
+<div class="analytics-card">
+    <h3>Interactive Playable Data Animations</h3>
+    <p><small>Use the <strong>Play / Pause</strong> buttons or drag the timeline slider inside each animation frame to inspect monthly agroclimatic shifts from 2023 to 2025.</small></p>
+    <div style="margin-bottom:24px;">
+        <h4>Animation 1: Monthly Climate Regime Shift (Temperature &amp; Solar Radiation vs. ET₀)</h4>
+        <iframe src="{{ url_for('protected_animation', filename='anim1_monthly_regime.html') }}" width="100%" height="510" style="border:1px solid #d1d5db; border-radius:6px;"></iframe>
+    </div>
+    <div>
+        <h4>Animation 2: Monthly ET₀ Bar Progression Across Agroclimatic Zones</h4>
+        <iframe src="{{ url_for('protected_animation', filename='anim2_zone_progression.html') }}" width="100%" height="490" style="border:1px solid #d1d5db; border-radius:6px;"></iframe>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

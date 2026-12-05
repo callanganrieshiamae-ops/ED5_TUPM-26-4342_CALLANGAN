@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="analytics-card">
+    <h2>Engineering Methodology &amp; System Architecture (AGR-01)</h2>
+
+    <h3>1. Data Provenance &amp; Licensing</h3>
+    <ul>
+        <li><strong>Source:</strong> NASA Prediction Of Worldwide Energy Resources (POWER) Agroclimatology Daily Archive (Public Domain / Open Data).</li>
+        <li><strong>Time Period:</strong> January 1, 2023 – December 31, 2025 (1,096 days per station; 2,192 total observations).</li>
+        <li><strong>Comparison Groups:</strong>
+            <ul>
+                <li><em>Group 1 — Lowland Agro-Zone:</em> Nueva Ecija (15.58° N, 120.97° E, Elevation = 35 m).</li>
+                <li><em>Group 2 — Highland Agro-Zone:</em> Benguet (16.45° N, 120.59° E, Elevation = 1,450 m).</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h3>2. FAO-56 Penman-Monteith Formulation</h3>
+    <p>
+        Because direct lysimeter measurements are unavailable in regional weather archives, daily reference evapotranspiration (<em>ET₀</em>, mm/day) is derived using the standardized FAO-56 Penman-Monteith equation (Allen et al., 1998) for a hypothetical grass reference surface (albedo = 0.23, soil heat flux <em>G</em> ≈ 0 at daily steps):
+    </p>
+    <div style="background:#f8fafc; border-left:4px solid #1d4ed8; padding:12px; font-family:monospace; margin:10px 0;">
+        ET₀ = [ 0.408 · Δ · (Rₙ - G) + γ · (900 / (Tₘₑₐₙ + 273)) · u₂ · (eₛ - eₐ) ] / [ Δ + γ · (1 + 0.34 · u₂) ]
+    </div>
+    <p><small>
+        Where <strong>Rₙ</strong> is net radiation (MJ/m²/day), <strong>Δ</strong> is the slope of the saturation vapor pressure curve (kPa/°C), <strong>γ</strong> is the psychrometric constant adjusted for station elevation (kPa/°C), <strong>Tₘₑₐₙ</strong> is daily mean air temperature (°C), <strong>u₂</strong> is 2-meter wind speed (m/s), and <strong>(eₛ - eₐ)</strong> is vapor pressure deficit (kPa).
+    </small></p>
+
+    <h3>3. Eight-Stage Processing Pipeline</h3>
+    <p>
+        <strong>Load → Standardize → Filter → Clean → Analyze → Visualize → Present → Export</strong><br>
+        All descriptive dispersion metrics use sample conventions (<em>n − 1</em> degrees of freedom, <code>ddof=1</code>), and anomalies are flagged via the 1.5 × IQR rule without altering raw source files.
+    </p>
+</div>
+{% endblock %}

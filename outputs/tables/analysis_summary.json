@@ -1,0 +1,256 @@
+{
+  "topic_id": "AGR-01",
+  "project_title": "Comparative Analysis of Reference Evapotranspiration (ET0) Across Lowland and Highland Agroclimatic Zones",
+  "cleaning_summary": {
+    "raw_rows": 2192,
+    "missing_cells_detected": 0,
+    "rows_dropped_missing": 0,
+    "duplicates_removed": 0,
+    "rows_excluded_physical_bounds": 0,
+    "final_clean_rows": 2192
+  },
+  "et0_stats": {
+    "count": 2192,
+    "mean": 3.656,
+    "median": 3.669,
+    "std_sample": 0.968,
+    "var_sample": 0.937,
+    "min": 0.716,
+    "max": 6.184,
+    "iqr": 1.263,
+    "skewness": -0.244,
+    "outliers_iqr": 20,
+    "variance_convention": "Sample (ddof=1)"
+  },
+  "temp_stats": {
+    "count": 2192,
+    "mean": 25.298,
+    "median": 25.305,
+    "std_sample": 1.88,
+    "var_sample": 3.535,
+    "min": 19.305,
+    "max": 30.51,
+    "iqr": 2.606,
+    "skewness": -0.084,
+    "outliers_iqr": 9,
+    "variance_convention": "Sample (ddof=1)"
+  },
+  "rad_stats": {
+    "count": 2192,
+    "mean": 18.122,
+    "median": 18.805,
+    "std_sample": 4.703,
+    "var_sample": 22.116,
+    "min": 1.72,
+    "max": 27.65,
+    "iqr": 5.767,
+    "skewness": -0.845,
+    "outliers_iqr": 74,
+    "variance_convention": "Sample (ddof=1)"
+  },
+  "correlations": {
+    "et0_vs_solar_radiation_r": 0.9664,
+    "et0_vs_mean_temp_r": 0.433,
+    "et0_vs_humidity_r": -0.7452
+  },
+  "group_comparison": [
+    {
+      "group": "Highland (Benguet)",
+      "count": 1096,
+      "mean": 3.656,
+      "median": 3.683,
+      "std_sample": 0.969,
+      "var_sample": 0.939,
+      "iqr": 1.251,
+      "skewness": -0.288,
+      "outliers_iqr": 12
+    },
+    {
+      "group": "Lowland (Nueva Ecija)",
+      "count": 1096,
+      "mean": 3.656,
+      "median": 3.653,
+      "std_sample": 0.967,
+      "var_sample": 0.936,
+      "iqr": 1.304,
+      "skewness": -0.199,
+      "outliers_iqr": 6
+    }
+  ],
+  "static_charts": [
+    "chart1_et0_histogram.png",
+    "chart2_zone_boxplot.png",
+    "chart3_radiation_scatter.png"
+  ],
+  "animations": [
+    "anim1_monthly_regime.html",
+    "anim2_zone_progression.html"
+  ],
+  "preview_rows": [
+    {
+      "DATE": "2023-01-01",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 25.93,
+      "T2M_MIN": 19.84,
+      "RH2M": 88.78,
+      "ALLSKY_SFC_SW_DWN": 13.49,
+      "WS2M": 1.07,
+      "ET0_MM_DAY": 2.5342
+    },
+    {
+      "DATE": "2023-01-02",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 26.94,
+      "T2M_MIN": 20.45,
+      "RH2M": 87.21,
+      "ALLSKY_SFC_SW_DWN": 14.85,
+      "WS2M": 1.02,
+      "ET0_MM_DAY": 2.8074
+    },
+    {
+      "DATE": "2023-01-03",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 27.44,
+      "T2M_MIN": 19.38,
+      "RH2M": 86.31,
+      "ALLSKY_SFC_SW_DWN": 10.45,
+      "WS2M": 1.79,
+      "ET0_MM_DAY": 2.269
+    },
+    {
+      "DATE": "2023-01-04",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 25.97,
+      "T2M_MIN": 18.19,
+      "RH2M": 84.83,
+      "ALLSKY_SFC_SW_DWN": 14.72,
+      "WS2M": 2.99,
+      "ET0_MM_DAY": 2.8442
+    },
+    {
+      "DATE": "2023-01-05",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 26.63,
+      "T2M_MIN": 19.26,
+      "RH2M": 85.64,
+      "ALLSKY_SFC_SW_DWN": 11.46,
+      "WS2M": 3.11,
+      "ET0_MM_DAY": 2.5062
+    },
+    {
+      "DATE": "2023-01-06",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 25.5,
+      "T2M_MIN": 19.59,
+      "RH2M": 86.35,
+      "ALLSKY_SFC_SW_DWN": 5.81,
+      "WS2M": 1.54,
+      "ET0_MM_DAY": 1.5878
+    },
+    {
+      "DATE": "2023-01-07",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 26.01,
+      "T2M_MIN": 18.24,
+      "RH2M": 83.76,
+      "ALLSKY_SFC_SW_DWN": 16.45,
+      "WS2M": 1.52,
+      "ET0_MM_DAY": 2.9984
+    },
+    {
+      "DATE": "2023-01-08",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 25.4,
+      "T2M_MIN": 16.59,
+      "RH2M": 82.72,
+      "ALLSKY_SFC_SW_DWN": 18.24,
+      "WS2M": 2.08,
+      "ET0_MM_DAY": 3.1843
+    },
+    {
+      "DATE": "2023-01-09",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 25.84,
+      "T2M_MIN": 15.6,
+      "RH2M": 79.19,
+      "ALLSKY_SFC_SW_DWN": 19.64,
+      "WS2M": 1.55,
+      "ET0_MM_DAY": 3.3744
+    },
+    {
+      "DATE": "2023-01-10",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 26.16,
+      "T2M_MIN": 16.02,
+      "RH2M": 80.79,
+      "ALLSKY_SFC_SW_DWN": 16.05,
+      "WS2M": 0.92,
+      "ET0_MM_DAY": 2.8698
+    },
+    {
+      "DATE": "2023-01-11",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 26.5,
+      "T2M_MIN": 18.24,
+      "RH2M": 79.32,
+      "ALLSKY_SFC_SW_DWN": 17.45,
+      "WS2M": 0.79,
+      "ET0_MM_DAY": 3.1391
+    },
+    {
+      "DATE": "2023-01-12",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 26.03,
+      "T2M_MIN": 16.48,
+      "RH2M": 82.18,
+      "ALLSKY_SFC_SW_DWN": 18.63,
+      "WS2M": 1.17,
+      "ET0_MM_DAY": 3.2238
+    },
+    {
+      "DATE": "2023-01-13",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 27.14,
+      "T2M_MIN": 16.09,
+      "RH2M": 79.93,
+      "ALLSKY_SFC_SW_DWN": 17.94,
+      "WS2M": 0.82,
+      "ET0_MM_DAY": 3.1691
+    },
+    {
+      "DATE": "2023-01-14",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 27.52,
+      "T2M_MIN": 16.41,
+      "RH2M": 84.5,
+      "ALLSKY_SFC_SW_DWN": 18.78,
+      "WS2M": 0.94,
+      "ET0_MM_DAY": 3.2934
+    },
+    {
+      "DATE": "2023-01-15",
+      "ZONE": "Highland (Benguet)",
+      "SEASON": "Dry Season (Nov-Apr)",
+      "T2M_MAX": 27.42,
+      "T2M_MIN": 18.65,
+      "RH2M": 85.45,
+      "ALLSKY_SFC_SW_DWN": 16.29,
+      "WS2M": 0.8,
+      "ET0_MM_DAY": 3.0129
+    }
+  ]
+}
