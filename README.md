@@ -1,9 +1,12 @@
 # ED5_TUPM-26-4342_CALLANGAN — AGR-01: Evapotranspiration Engineering Data Analytics
 
+🌐 **Live Web Application:** [https://onrender.com](https://onrender.com)  
+*(Note: Hosted on Render's free tier—allow ~30–50 seconds for the server to wake up on the first visit.)*
+
 ## Overview
 This Flask web application extends Laboratory Activity 10 into an Engineering Data Analytics platform for **Topic ID: AGR-01 (Evapotranspiration Rates)**. It models daily Reference Evapotranspiration ($ET_0$, mm/day) using the standardized **FAO-56 Penman-Monteith** equation across two contrasting Philippine agroclimatic zones (**Lowland Nueva Ecija** vs. **Highland Benguet**) using 2023–2025 NASA POWER Agroclimatology daily observations.
 
-## Setup & Execution
+## Setup & Local Execution
 1. Create and activate a virtual environment:
    ```bash
    python -m venv .venv
