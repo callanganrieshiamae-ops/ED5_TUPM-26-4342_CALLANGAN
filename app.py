@@ -233,9 +233,11 @@ def page_not_found(e):
     return render_template('404.html'), 404
 
 
+os.makedirs(app.instance_path, exist_ok=True)
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+with app.app_context():
+    db.create_all()
+
 if __name__ == '__main__':
-    os.makedirs(app.instance_path, exist_ok=True)
-    os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
-    with app.app_context():
-        db.create_all()
     app.run(debug=True)
+
